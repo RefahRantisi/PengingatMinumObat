@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pengingat Minum Obat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <section id="login-screen" class="login-screen">
+      <div class="login-card">
+        <div class="brand-mark">+</div>
+        <p class="eyebrow">Pengingat kesehatan</p>
+        <h1>Minum obat tepat waktu, tanpa ribet.</h1>
+        <p class="muted">Catat obat, jadwal, dan riwayat minum dalam satu aplikasi.</p>
+        <div id="google-button"></div>
+        <button id="demo-google" class="button secondary full">Masuk demo Google</button>
+        <p id="google-note" class="tiny muted"></p>
+      </div>
+    </section>
+
+    <section id="main-screen" class="app-shell hidden">
+      <aside class="sidebar">
+        <div class="brand"><span class="brand-mark small">+</span><strong>ObatKu</strong></div>
+        <nav>
+          <button class="nav-item active" data-view="dashboard">Beranda</button>
+          <button class="nav-item" data-view="medicines">Obat Saya</button>
+          <button class="nav-item" data-view="history">Riwayat</button>
+          <button class="nav-item" data-view="adherence">Ketaatan</button>
+        </nav>
+        <div class="profile">
+          <img id="avatar" alt="">
+          <div><strong id="user-name">Pengguna</strong><small id="user-email"></small></div>
+          <button id="logout" class="icon-button" title="Keluar">↪</button>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="today-label"></p>
+            <h2 id="page-title">Beranda</h2>
+          </div>
+          <button id="open-add" class="button primary">+ Tambah obat</button>
+        </header>
+
+        <div id="dashboard-view" class="view">
+          <div class="hero">
+            <div>
+              <p class="eyebrow">Jadwal hari ini</p>
+              <h1 id="hero-title">Semua sudah aman.</h1>
+              <p id="hero-copy" class="muted">Tidak ada obat yang jatuh tempo sekarang.</p>
+            </div>
+            <div class="hero-score">
+              <strong id="today-score">0%</strong>
+              <span>ketaatan hari ini</span>
+            </div>
+          </div>
+          <section>
+            <div class="section-title"><h3>Perlu diminum sekarang</h3><span id="due-count">0 obat</span></div>
+            <div id="due-list" class="card-grid"></div>
+          </section>
+          <section>
+            <div class="section-title"><h3>Jadwal berikutnya</h3></div>
+            <div id="next-list" class="card-grid"></div>
+          </section>
+        </div>
+
+        <div id="medicines-view" class="view hidden">
+          <div id="medicine-list" class="card-grid"></div>
+        </div>
+
+        <div id="history-view" class="view hidden">
+          <div class="summary-grid">
+            <div class="stat"><span>Total diminum</span><strong id="history-total">0</strong></div>
+            <div class="stat"><span>Tepat waktu</span><strong id="history-on-time">0%</strong></div>
+          </div>
+          <div id="history-list" class="timeline"></div>
+        </div>
+
+        <div id="adherence-view" class="view hidden">
+          <div class="summary-grid">
+            <div class="stat accent"><span>Ketaatan 7 hari</span><strong id="week-score">0%</strong></div>
+            <div class="stat"><span>Tepat waktu</span><strong id="on-time-score">0%</strong></div>
+            <div class="stat"><span>Terlambat</span><strong id="late-score">0%</strong></div>
+          </div>
+          <div class="card">
+            <h3>Keterangan status</h3>
+            <p><span class="status-pill on-time">Tepat waktu</span> diminum maksimal 30 menit setelah jadwal.</p>
+            <p><span class="status-pill late">Terlambat</span> diminum lebih dari 30 menit setelah jadwal.</p>
+            <p><span class="status-pill early">Lebih awal</span> diminum lebih dari 30 menit sebelum jadwal.</p>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <dialog id="add-dialog">
+      <form id="medicine-form" method="dialog">
+        <div class="dialog-head"><div><p class="eyebrow">Obat baru</p><h2>Tambah obat</h2></div><button type="button" id="close-add" class="icon-button">×</button></div>
+        <div class="steps">
+          <label class="upload-zone" for="medicine-photo">
+            <input id="medicine-photo" type="file" accept="image/*" capture="environment">
+            <span class="upload-icon">📷</span>
+            <strong>Foto bungkus obat</strong>
+            <small>Kamera atau galeri. OCR akan membaca teks pada foto.</small>
+          </label>
+          <img id="photo-preview" class="photo-preview hidden" alt="Preview foto obat">
+          <button id="run-ocr" type="button" class="button secondary full hidden">Baca nama obat dari foto</button>
+          <p id="ocr-status" class="tiny muted"></p>
+          <label>Nama obat<input id="medicine-name" required placeholder="Contoh: Paracetamol"></label>
+          <div class="form-grid">
+            <label>Berapa kali sehari<input id="times-per-day" type="number" min="1" max="8" value="2" required></label>
+            <label>Tablet per minum<input id="dose-per-intake" type="number" min="0.25" step="0.25" value="1" required></label>
+          </div>
+          <div id="schedule-rows" class="schedule-rows"></div>
+          <small class="muted">Jumlah baris jam mengikuti Berapa kali sehari. Keterangan per jadwal opsional.</small>
+          <label>Catatan umum<input id="medicine-note" placeholder="Sesudah makan, jangan digabung..."></label>
+          <button class="button primary full" type="submit">Simpan obat</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="take-dialog">
+      <form id="take-form" method="dialog">
+        <div class="dialog-head"><div><p class="eyebrow">Konfirmasi</p><h2 id="take-title">Sudah diminum?</h2></div><button type="button" id="close-take" class="icon-button">×</button></div>
+        <p id="take-copy" class="muted"></p>
+        <label>Waktu diminum<input id="taken-time" type="datetime-local" required></label>
+        <button class="button primary full" type="submit">Ya, sudah diminum</button>
+      </form>
+    </dialog>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
