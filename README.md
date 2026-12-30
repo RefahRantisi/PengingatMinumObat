@@ -1,6 +1,7 @@
 # Pengingat Minum Obat
 
 Aplikasi HTML/JS dengan workflow jadwal obat, ketaatan, riwayat, kamera, OCR, dan login Google.
+Versi mobile dapat diinstall sebagai PWA melalui HTTPS.
 
 ## Jalankan
 
