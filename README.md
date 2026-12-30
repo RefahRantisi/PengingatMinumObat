@@ -33,3 +33,12 @@ Jika client ID belum diisi, tombol demo Google tetap memungkinkan workflow diuji
 ## Penyimpanan
 
 Data obat, jadwal, riwayat, dan profil disimpan di `localStorage` browser.
+
+## Install di HP
+
+Aplikasi memakai PWA. Buka URL HTTPS Vercel dari browser HP:
+
+- Android Chrome/Edge: buka menu browser → **Install app** atau **Add to Home screen**
+- iPhone Safari: tekan **Share** → **Add to Home Screen**
+
+Setelah diinstall, aplikasi membuka layar sendiri seperti aplikasi native. Kamera membutuhkan HTTPS dan izin kamera dari browser.
