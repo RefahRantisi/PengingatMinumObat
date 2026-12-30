@@ -1,4 +1,4 @@
-const CACHE = "obatku-pwa-v1";
+const CACHE = "obatku-pwa-v2";
 const APP_SHELL = ["/", "/index.html", "/styles.css", "/app.js", "/config.js", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/icon-maskable-512.png"];
 
 self.addEventListener("install", event => {
@@ -25,6 +25,18 @@ self.addEventListener("fetch", event => {
         caches.open(CACHE).then(cache => cache.put("/index.html", copy));
         return response;
       }).catch(() => caches.match("/index.html"))
+    );
+    return;
+  }
+
+  const isAppShell = APP_SHELL.includes(url.pathname) || url.pathname === "/";
+  if (isAppShell) {
+    event.respondWith(
+      fetch(request).then(response => {
+        const copy = response.clone();
+        caches.open(CACHE).then(cache => cache.put(request, copy));
+        return response;
+      }).catch(() => caches.match(request))
     );
     return;
   }
